@@ -281,7 +281,7 @@ async function command(
   action: string,
   values: Record<string, Value> = {},
 ): Promise<Value> {
-  if (!bridge) throw new Error('Mojito 数据源尚未连接')
+  if (!bridge) throw new Error('透镜草数据源尚未连接')
   return bridge.command(
     'matcha.command',
     { action, ...values },
@@ -405,7 +405,7 @@ export async function startMojito(
   receive: (event: MatchaEnvelope) => void,
   metadata?: (value: { language?: string; version?: string }) => void,
 ) {
-  if (!bridge) throw new Error('Mojito 数据源尚未连接')
+  if (!bridge) throw new Error('透镜草数据源尚未连接')
   const subscription = await subscribeMojito(
     bridge,
     receive,
@@ -413,7 +413,7 @@ export async function startMojito(
     lifetime.signal,
   )
   let disposed = false
-  setSourceStatus('connected', 'Mojito 已连接')
+  setSourceStatus('connected', '透镜草已连接')
   void subscription.closed.then(({ reason }) => {
     if (!disposed) {
       setItemDataSource(null)
@@ -527,12 +527,12 @@ export const adapter: OverlayAdapter = {
         receive({
           time: new Date(event.timestamp),
           type: event.type,
-          version: 'Mojito',
+          version: '透镜草',
           content: event.content,
         }),
       (metadata) =>
         updateState({
-          version: metadata.version || 'Mojito',
+          version: metadata.version || '透镜草',
           language: metadata.language || 'chs',
         }),
     )
@@ -560,7 +560,7 @@ export const adapter: OverlayAdapter = {
     }
   },
   fetch(url, options) {
-    if (!bridge) return Promise.reject(new Error('Mojito 数据源尚未连接'))
+    if (!bridge) return Promise.reject(new Error('透镜草数据源尚未连接'))
     return window.fetch(url, options)
   },
   async resolveImage(url) {

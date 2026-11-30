@@ -113,7 +113,7 @@ it('provides state, storage, events, speech and authorized images through the Mo
   expect(receive).toHaveBeenCalledWith({
     time: new Date(123),
     type: 'Gearset',
-    version: 'Mojito',
+    version: '透镜草',
     content: { slot: 1 },
   })
   expect(adapter.getState()).toMatchObject({
@@ -422,4 +422,17 @@ it('restores optional exploration states through the adapter and clears them on 
   stop()
   adapter.dispose()
   expect(getExplorationState().navigation).toBeNull()
+})
+
+it('names the host 透镜草 in player-facing text', async () => {
+  fixture()
+  const { adapter, getSourceStatus } = await import('./mojito')
+  await expect(adapter.resolveImage('x')).rejects.toThrow(
+    '透镜草数据源尚未连接',
+  )
+  await adapter.prepare()
+  const stop = await adapter.subscribeEvents(() => {})
+  expect(getSourceStatus().message).toBe('透镜草已连接')
+  stop()
+  adapter.dispose()
 })
