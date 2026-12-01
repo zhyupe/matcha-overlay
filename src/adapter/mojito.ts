@@ -564,7 +564,8 @@ export const adapter: OverlayAdapter = {
     return window.fetch(url, options)
   },
   async resolveImage(url) {
-    if (url.startsWith('mojito-plugin://runtime/')) return { url, dispose() {} }
+    // Game images: the host serves them at fixed addresses, and pages may not fetch them
+    if (url.startsWith('/client/')) return { url, dispose() {} }
     const images = imageUrls(adapter.fetch)
     const dispose = () => {
       images.dispose()

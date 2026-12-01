@@ -5,8 +5,7 @@ it('uses worker map commands for every query and discards late replies after dis
   const invoke = vi.fn(async (action: string) => {
     if (action === 'map.get')
       return { rowId: 100, id: 'test/00', marker: 99, sizeFactor: 100 } as never
-    if (action === 'map.image')
-      return 'mojito-plugin://runtime/client-images/map' as never
+    if (action === 'map.image') return '/client/map/s1f1/00' as never
     return [] as never
   })
   const { provider, dispose } = mapDataProvider(invoke)
@@ -44,22 +43,20 @@ it('prepares local image URLs before returning map data and caches missing icons
   const invoke = vi.fn(
     async (action: string, input?: Record<string, unknown>) => {
       if (action === 'map.get') return { rowId: 1, id: 's1f1/00' } as never
-      if (action === 'map.image') return 'mojito-plugin://runtime/map' as never
+      if (action === 'map.image') return '/client/map' as never
       if (action === 'map.markers')
         return [{ icon: 60561 }, { icon: 60561 }, { icon: 1 }] as never
       if (action === 'map.icon')
-        return (
-          input?.id === 60561 ? 'mojito-plugin://runtime/icon' : null
-        ) as never
+        return (input?.id === 60561 ? '/client/icon' : null) as never
       throw new Error(action)
     },
   )
   const source = mapDataProvider(invoke)
   const map = await source.provider.getMap(1)
-  expect(source.mapUrl(map.id)).toBe('mojito-plugin://runtime/map')
+  expect(source.mapUrl(map.id)).toBe('/client/map')
   await source.provider.getMapMarkers(map)
   await source.loadIcons([60561, 1])
-  expect(source.iconUrl(60561)).toBe('mojito-plugin://runtime/icon')
+  expect(source.iconUrl(60561)).toBe('/client/icon')
   expect(source.iconUrl(1)).toBeNull()
   expect(
     invoke.mock.calls.filter(([action]) => action === 'map.icon'),

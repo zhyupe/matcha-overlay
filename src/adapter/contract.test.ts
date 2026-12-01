@@ -41,9 +41,9 @@ function fixture() {
         case 'config.get':
           return 'true'
         case 'map.icon':
-          return `mojito-plugin://runtime/icon/${value.id}`
+          return `/client/icon/${value.id}`
         case 'map.image':
-          return `mojito-plugin://runtime/map/${value.id}`
+          return `/client/map/${value.id}`
         case 'map.get':
           return { rowId: 1, id: 's1f1/00', marker: 1, sizeFactor: 100 }
         case 'map.markers':
@@ -226,8 +226,8 @@ it('keeps map resolvers synchronous after async preparation and clears them on d
   const map = await provider.getMap(1)
   await provider.getMapMarkers(map)
   await session.prepareIcons([123])
-  expect(mapUrl('s1f1/00')).toBe('mojito-plugin://runtime/map/s1f1/00')
-  expect(iconUrl(123)).toBe('mojito-plugin://runtime/icon/123')
+  expect(mapUrl('s1f1/00')).toBe('/client/map/s1f1/00')
+  expect(iconUrl(123)).toBe('/client/icon/123')
   session.dispose()
   expect(library.setDataProvider).toHaveBeenLastCalledWith()
   expect(library.setMapUrlResolver).toHaveBeenLastCalledWith()
@@ -266,7 +266,7 @@ it('queries local item commands and uses client image URLs without a fetch', asy
     {
       id: 42,
       n: { chs: '本地装备' },
-      i: 'mojito-plugin://runtime/icon/42',
+      i: '/client/icon/42',
       s: 2,
       a: 0,
       l: 740,
@@ -280,8 +280,8 @@ it('queries local item commands and uses client image URLs without a fetch', asy
     expect.anything(),
   )
   const calls = f.command.mock.calls.length
-  const image = await adapter.resolveImage('mojito-plugin://runtime/icon/42')
-  expect(image.url).toBe('mojito-plugin://runtime/icon/42')
+  const image = await adapter.resolveImage('/client/icon/42')
+  expect(image.url).toBe('/client/icon/42')
   image.dispose()
   expect(f.command).toHaveBeenCalledTimes(calls)
   expect(f.originalFetch).not.toHaveBeenCalled()

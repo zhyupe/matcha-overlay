@@ -159,7 +159,7 @@ export function VoyageMap({
   const mapImageUrl = useMemo(
     () =>
       map?.image
-        ? map.image.startsWith('mojito-plugin://')
+        ? map.image.startsWith('/client/')
           ? map.image
           : xivapi.formatIconUrl(map.image)
         : undefined,

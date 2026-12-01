@@ -34,7 +34,7 @@ afterEach(() => vi.useRealTimers())
 const item = {
   id: 42,
   n: { chs: '本地装备' },
-  i: 'mojito-plugin://runtime/icon',
+  i: '/client/icon',
   s: 2,
   a: 0,
   l: 740,
