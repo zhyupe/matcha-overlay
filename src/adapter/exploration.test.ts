@@ -84,26 +84,23 @@ describe('optional Mojito exploration state', () => {
     ['zone', { zoneEpoch: 2, territoryId: 200 }],
     ['character', { characterGeneration: 1 }],
     ['replay position', { clockGeneration: 1 }],
-  ])(
-    'shows the location of a new %s alone, and drops what arrives late from the old one',
-    (_, change) => {
-      receiveExploration('LocationState', location)
-      receiveExploration('HuntState', hunts)
-      expect(getExplorationState()).toMatchObject({ location, hunts })
-      const next = { ...location, context: { ...context, ...change } }
-      receiveExploration('LocationState', next)
-      expect(getExplorationState()).toEqual({
-        location: next,
-        navigation: null,
-        hunts: null,
-        eureka: null,
-      })
-      receiveExploration('HuntState', hunts)
-      receiveExploration('NavigationState', navigation)
-      expect(getExplorationState().hunts).toBeNull()
-      expect(getExplorationState().navigation).toBeNull()
-    },
-  )
+  ])('shows the location of a new %s alone, and drops what arrives late from the old one', (_, change) => {
+    receiveExploration('LocationState', location)
+    receiveExploration('HuntState', hunts)
+    expect(getExplorationState()).toMatchObject({ location, hunts })
+    const next = { ...location, context: { ...context, ...change } }
+    receiveExploration('LocationState', next)
+    expect(getExplorationState()).toEqual({
+      location: next,
+      navigation: null,
+      hunts: null,
+      eureka: null,
+    })
+    receiveExploration('HuntState', hunts)
+    receiveExploration('NavigationState', navigation)
+    expect(getExplorationState().hunts).toBeNull()
+    expect(getExplorationState().navigation).toBeNull()
+  })
   it('keeps the other states when only the position in the location changes', () => {
     receiveExploration('HuntState', hunts)
     receiveExploration('LocationState', location)
